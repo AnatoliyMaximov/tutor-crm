@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить ученика | Tutor CRM</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: inline-block; width: 150px; font-weight: bold; }
+        input, select { padding: 8px; width: 300px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .back-link { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Добавить нового ученика</h1>
+
+    <form method="post" action="/students/add">
+        <div class="form-group">
+            <label for="name">Имя:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="grade">Класс (5–9):</label>
+            <input type="number" id="grade" name="grade" min="5" max="9" required>
+        </div>
+        <div class="form-group">
+            <label for="subject">Предмет:</label>
+            <input type="text" id="subject" name="subject" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Телефон ученика:</label>
+            <input type="tel" id="phone" name="phone">
+        </div>
+        <div class="form-group">
+            <label for="email">Email ученика:</label>
+            <input type="email" id="email" name="email">
+        </div>
+        <div class="form-group">
+            <label for="parent_name">Имя родителя:</label>
+            <input type="text" id="parent_name" name="parent_name">
+        </div>
+        <div class="form-group">
+            <label for="parent_phone">Телефон родителя:</label>
+            <input type="tel" id="parent_phone" name="parent_phone">
+        </div>
+        <div class="form-group">
+            <label for="tutor_id">ID преподавателя:</label>
+            <input type="number" id="tutor_id" name="tutor_id" placeholder="Например, 3">
+        </div>
+        <div class="form-group">
+            <label for="branch_id">ID филиала:</label>
+            <input type="number" id="branch_id" name="branch_id" value="1" required>
+        </div>
+
+        <button type="submit">Сохранить ученика</button>
+    </form>
+
+    <a href="/students" class="back-link">← Назад к списку</a>
+</body>
+</html>
